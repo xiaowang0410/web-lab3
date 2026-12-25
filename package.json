@@ -1,0 +1,36 @@
+{
+  "name": "week15-mock-api",
+  "private": true,
+  "version": "5.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build && node scripts/build-worker.mjs",
+    "preview": "node api/server.mjs",
+    "test": "vitest run",
+    "lint": "node node_modules/eslint/bin/eslint.js src",
+    "typecheck": "tsc --noEmit",
+    "mock": "node api/server.mjs",
+    "test:db": "node scripts/verify-db.mjs",
+    "test:browser": "node verify-lab3.cjs"
+  },
+  "dependencies": {
+    "lucide-react": "0.511.0",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "react-router-dom": "^7.18.7"
+  },
+  "devDependencies": {
+    "@types/react": "^18.3.12",
+    "@types/react-dom": "^18.3.1",
+    "@typescript-eslint/eslint-plugin": "^8.76.0",
+    "@typescript-eslint/parser": "^8.76.0",
+    "@vitejs/plugin-react": "^4.3.4",
+    "eslint": "^8.57.1",
+    "lighthouse": "^12.8.2",
+    "playwright-core": "^1.49.1",
+    "typescript": "^5.7.2",
+    "vite": "^6.0.5",
+    "vitest": "^2.1.8"
+  }
+}

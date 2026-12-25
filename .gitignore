@@ -1,0 +1,8 @@
+node_modules/
+dist/
+evidence/
+.mock-data.json
+*.log
+.env
+.env.*
+!.env.example
