@@ -7,12 +7,12 @@ import HomePage from './pages/HomePage';
 import TodoPage from './pages/TodoPage';
 import NotFoundPage from './pages/NotFoundPage';
 import ThemeToggle from './components/ThemeToggle';
-
 function Brand() {
   return <Link to="/" className="brand"><span><Check size={23} strokeWidth={3.2}/></span>待办事项</Link>;
 }
 function Sidebar() {
-  const { pathname, search } = useLocation();
+  const { pathname: path, search } = useLocation();
+  const pathname = path.replace(/\/$/, '') || '/';
   const category = new URLSearchParams(search).get('category') || '';
   const current = (url: string, tag = '') =>
     pathname === url && (url !== '/todos' || (categories.includes(category) ? category : '') === tag) ? 'page' : undefined;
@@ -46,9 +46,12 @@ function Layout() {
       <Route path="/todos" element={<TodoPage/>}/>
       <Route path="/archive" element={<ArchivePage/>}/>
       <Route path="*" element={<NotFoundPage/>}/>
-    </Routes></div>
+    </Routes>
+      {import.meta.env.MODE === 'pages' && loc.pathname.replace(/\/$/, '') !== '/archive' &&
+        <p className="sub" style={{ marginTop: 18, justifyContent: 'center' }}>演示数据仅保存在当前浏览器</p>}
+    </div>
   </div>;
 }
 export default function App() {
-  return <BrowserRouter><Layout/></BrowserRouter>;
+  return <BrowserRouter basename={import.meta.env.BASE_URL.replace(/\/$/, '') || '/'}><Layout/></BrowserRouter>;
 }

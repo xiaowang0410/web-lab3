@@ -2,9 +2,13 @@
 
 用 React、TypeScript 和 Vite 做的课程待办应用。在周历上选一天，新建任务时会自动填入当天日期。任务可以按课程、优先级和截止日期筛选，刷新后保留筛选条件。
 
-[打开任务清单](https://todo-v5-week15.nettedsnail256.chatgpt.site/todos)　[查看周历](https://todo-v5-week15.nettedsnail256.chatgpt.site/)　[独立练习](https://todo-v5-week15.nettedsnail256.chatgpt.site/archive)
+[打开任务清单](https://xiaowang0410.github.io/web-lab3/todos/)　[查看周历](https://xiaowang0410.github.io/web-lab3/)　[独立练习](https://xiaowang0410.github.io/web-lab3/archive/)
 
-公开演示的主清单由访问者共用。试用增删操作可以先打开独立练习，切换页面后临时任务会清空。
+GitHub Pages 演示版在浏览器里运行模拟接口，沿用相同的校验、筛选和增删改查逻辑。主清单只保存在当前浏览器。[演示版源码](https://github.com/xiaowang0410/web-lab3/tree/pages-source) 在 pages-source 分支。切换到该分支后运行 npm ci 和 npm run build:pages，可生成 dist/pages 目录。
+
+[服务端接口版](https://todo-v5-week15.nettedsnail256.chatgpt.site/todos) 使用 Worker 和 D1。若访问时遇到 Cloudflare 403，可从上面的演示入口体验功能。
+
+服务端接口版的主清单由访问者共用。试用增删操作可以先打开独立练习，切换页面后临时任务会清空。
 
 ## 本地运行
 

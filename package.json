@@ -6,6 +6,7 @@
   "scripts": {
     "dev": "vite",
     "build": "vite build && node scripts/build-worker.mjs",
+    "build:pages": "vite build --mode pages --base /web-lab3/ --outDir dist/pages && node scripts/build-pages.mjs",
     "preview": "node api/server.mjs",
     "test": "vitest run",
     "lint": "node node_modules/eslint/bin/eslint.js src",

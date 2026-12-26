@@ -1,6 +1,6 @@
 import { validDetails } from '../../api/fields.mjs';
 import type { Todo, Details } from '../todo';
-
+import { demoRequest } from '../../api/pages.mjs';
 const API = (import.meta.env.VITE_API_URL || '/api').replace(/\/$/, '');
 
 export class ApiError extends Error {
@@ -21,7 +21,8 @@ async function request(path: string, init: RequestInit = {}): Promise<unknown> {
   const signal = timer && init.signal ? AbortSignal.any([init.signal, timer]) : timer ?? init.signal;
   let response: Response;
   try {
-    response = await fetch(`${API}${path}`, { ...init, signal });
+    const send = import.meta.env.MODE === 'pages' ? demoRequest : fetch;
+    response = await send(`${API}${path}`, { ...init, signal });
   } catch (err) {
     if (init.signal?.aborted) throw err;
     if (timer?.aborted) throw new ApiError('网络', '读取超时，请重试');
