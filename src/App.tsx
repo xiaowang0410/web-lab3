@@ -9,7 +9,7 @@ import NotFoundPage from './pages/NotFoundPage';
 import ThemeToggle from './components/ThemeToggle';
 
 function Brand() {
-  return <Link to="/" className="brand"><span><Check size={23} strokeWidth={3.2}/></span>青禾清单</Link>;
+  return <Link to="/" className="brand"><span><Check size={23} strokeWidth={3.2}/></span>待办事项</Link>;
 }
 function Sidebar() {
   const { pathname, search } = useLocation();

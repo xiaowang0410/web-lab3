@@ -6,7 +6,7 @@ const assert = require('node:assert/strict');
 const { chromium } = require('playwright-core');
 
 async function main() {
-  const dir = fs.mkdtempSync(path.join(os.tmpdir(),'qinghe-'));
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(),'todo-'));
   process.env.PORT = '0';
   process.env.TODO_DATA_FILE = path.join(dir,'test.json');
   const { server } = await import('./api/server.mjs');
